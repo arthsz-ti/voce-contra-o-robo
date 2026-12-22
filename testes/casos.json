@@ -1,0 +1,10 @@
+[
+  {"texto": "Achei um guarda-chuva azul na plataforma 2, às 14h20.", "dados": {"objeto": "Guarda-chuva", "cor": "Azul", "local": "Plataforma 2", "hora": "14:20"}},
+  {"texto": "Tinha uma câmera amarela no vagão 4. Eram 9 e meia da manhã.", "dados": {"objeto": "Câmera", "cor": "Amarelo", "local": "Vagão 4", "hora": "09:30"}},
+  {"texto": "Às 7h um passageiro entregou um violão preto que estava na escada rolante.", "dados": {"objeto": "Violão", "cor": "Preto", "local": "Escada rolante", "hora": "07:00"}},
+  {"texto": "Deixaram uma chave roxa na catraca por volta das 21:05.", "dados": {"objeto": "Chave", "cor": "Roxo", "local": "Catraca", "hora": "21:05"}},
+  {"texto": "Achei um boné na bilheteria, lá pelas 10h. Esqueci de anotar a cor.", "dados": {"objeto": "Boné", "cor": null, "local": "Bilheteria", "hora": "10:00"}},
+  {"texto": "Encontrei um livro rosa na plataforma 1. A hora borrou no papel.", "dados": {"objeto": "Livro", "cor": "Rosa", "local": "Plataforma 1", "hora": null}},
+  {"texto": "Era uma caneca verde, às 18h45. Estava na catraca ou na bilheteria?", "dados": {"objeto": "Caneca", "cor": "Verde", "local": null, "hora": "18:45"}},
+  {"texto": "Achei um skate azul na catraca, às 25h10.", "dados": {"objeto": "Skate", "cor": "Azul", "local": "Catraca", "hora": null}}
+]
