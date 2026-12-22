@@ -61,3 +61,12 @@ Um dos testes sorteia 20 mil fichas e confere se o robô lê todas e percebe cad
 ## Limites
 
 O leitor entende as frases deste jogo, não qualquer texto livre. A estação, os objetos e as fichas são inventados.
+
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="publico/assinatura-clara.svg">
+  <img src="publico/assinatura.svg" alt="Arthur S." height="36">
+</picture>
+
+Feito por [Arthur Saraiva](https://github.com/arthsz-ti)
