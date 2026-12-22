@@ -19,7 +19,7 @@ button:disabled{opacity:.5;cursor:default}
 .grande:hover:not(:disabled),.guardar:hover:not(:disabled){background:#38195f}
 .painel{background:var(--papel);border-radius:16px;padding:20px 24px;margin-bottom:18px}
 #explicacao{max-width:760px;margin-inline:auto;padding:26px 30px 30px;font-size:18px}
-.explicando .mesa,.explicando .placar,.explicando .como{display:none}
+body:not(.explicando) #explicacao,.explicando .mesa,.explicando .placar,.explicando .como{display:none}
 .passo{display:grid;gap:16px;margin:4px 0 24px}
 .passo h2{font-size:32px;line-height:1.1;font-weight:800;outline:none}
 #onde{font-weight:500;color:#5d5570}
@@ -31,6 +31,13 @@ mark,.passo dd{background:var(--m)}
 .passo dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .passo dt{font-weight:500;font-size:15px;margin-bottom:4px}
 .passo dd{margin:0;padding:11px 12px;border:2px solid #8b8399;border-radius:8px}
+#niveis{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+#niveis legend{font-weight:700;margin-bottom:8px}
+#niveis label{position:relative}
+#niveis input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}
+#niveis span{display:grid;place-items:center;height:46px;border:2px solid var(--tinta);border-radius:10px;font-size:16px;font-weight:500}
+#niveis :checked+span{background:var(--sol);font-weight:700}
+#niveis :focus-visible+span{outline:3px solid var(--uva);outline-offset:2px}
 #contagem{position:absolute;inset:0;z-index:4;display:grid;place-content:center;font-size:160px;line-height:1;font-weight:800;color:#fff;background:#1d1a2bd9;border-radius:16px}
 #resultado{display:grid;gap:12px}
 #resultado h2{font-size:34px;line-height:1.1;font-weight:800}
@@ -63,7 +70,7 @@ input::placeholder{color:#756d84}
 .aviso{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:14px;background:#1d1a2bd9;color:#fff;text-align:center;padding:20px;font-size:19px}
 #fala{padding:10px 20px;min-height:44px;background:var(--tinta);color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tela-robo{pointer-events:none}
-#mao{position:absolute;left:0;top:0;width:32px;z-index:3;pointer-events:none;transform:translate(300px,150px);transition:transform .11s ease-out}
+#mao{position:absolute;left:0;top:0;width:32px;z-index:3;pointer-events:none;transform:translate(300px,150px);transition:transform .1s ease-out}
 #truques{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 18px}
 #truques p{flex:1 0 100%;font-weight:700}
 #truques button{flex:1 1 auto;font-size:15px;padding-inline:12px}

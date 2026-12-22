@@ -33,8 +33,14 @@
     <div class="passo" hidden>
       <h2 tabindex="-1">Faça mais pontos que o robô</h2>
       <p>O robô recebe as mesmas fichas e trabalha ao mesmo tempo, na tela dele. Cada ficha certa vale 1 ponto. A partida dura 45 segundos.</p>
-      <p>Ele é rápido, então você pode atrapalhar. Os botões ficam embaixo da sua tela:</p>
+      <p>Você também pode atrapalhar o robô, e ele perde tempo. Os botões ficam embaixo da sua tela:</p>
       <ul><li><strong>Trocar os campos de lugar</strong> embaralha a tela dele.</li><li><strong>Mudar os nomes</strong> faz "Cor" virar "Pintura", por exemplo.</li><li><strong>Abrir um aviso na frente</strong> cobre a tela dele até ele fechar.</li></ul>
+      <fieldset id="niveis"><legend>Velocidade do robô</legend>
+        <label><input type="radio" name="nivel" value="facil" checked><span>Fácil</span></label>
+        <label><input type="radio" name="nivel" value="medio"><span>Médio</span></label>
+        <label><input type="radio" name="nivel" value="dificil"><span>Difícil</span></label>
+        <label><input type="radio" name="nivel" value="impossivel"><span>Impossível</span></label>
+      </fieldset>
     </div>
     <div class="acoes"><button id="voltar" hidden>Voltar</button><button id="avancar" class="grande">Próximo</button></div>
   </section>

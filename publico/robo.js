@@ -8,6 +8,7 @@ export class Robo {
   constructor(raiz, { passo = 130, mao = null, contar = () => {} } = {}) {
     Object.assign(this, { raiz, passo, mao, contar, ligado: false, contornos: 0 });
     this.conhecidos = new Set();
+    if (mao) mao.style.transitionDuration = `${Math.min(passo * 0.6, 500)}ms`;
   }
 
   async ir(alvo, texto) {
@@ -44,6 +45,16 @@ export class Robo {
     return achados;
   }
 
+  // Se os campos mudaram desde a última olhada, para e procura de novo.
+  async notarMudanca() {
+    const tela = [...this.raiz.querySelectorAll("label")].map((l) => l.textContent).join();
+    const mudou = this.tela && this.tela !== tela;
+    this.tela = tela;
+    if (!mudou) return;
+    this.contornos++;
+    await this.ir(this.raiz.querySelector(".campos"), "A tela mudou. Procurando os campos de novo.");
+  }
+
   async umaFicha() {
     const texto = this.raiz.querySelector(".texto");
     const { dados, duvida } = lerFicha(texto.textContent);
@@ -59,12 +70,16 @@ export class Robo {
     for (const campo of Object.keys(dados)) {
       if (!this.ligado) return;
       await this.fecharAviso();
+      await this.notarMudanca();
       let alvo = this.procurarCampos()[campo];
       const novo = alvo.como !== "nome" && !this.conhecidos.has(alvo.rotulo);
-      if (novo) { this.conhecidos.add(alvo.rotulo); this.contornos++; }
-      await this.ir(alvo.controle, alvo.como === "nome"
-        ? `${alvo.rotulo}: ${dados[campo]}`
-        : `"${alvo.rotulo}"? Pelo que o campo aceita, é ${campo}.`);
+      if (novo) {
+        this.conhecidos.add(alvo.rotulo);
+        this.contornos++;
+        await this.ir(alvo.controle, `"${alvo.rotulo}"? Pelo que o campo aceita, é ${campo}.`);
+      }
+      await this.ir(alvo.controle, `${alvo.rotulo}: ${dados[campo]}`);
+      if (!this.ligado) return;
       alvo = this.procurarCampos()[campo]; // a tela pode ter mudado no caminho
       alvo.controle.value = dados[campo];
       alvo.controle.dispatchEvent(new Event("change", { bubbles: true }));

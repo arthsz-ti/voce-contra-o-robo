@@ -4,6 +4,8 @@ import { Robo } from "./robo.js";
 
 const $ = (id) => document.getElementById(id);
 const DURACAO = 45;
+// Pausa do robô em cada ação, em milissegundos. Uma ficha completa leva seis ações.
+const NIVEIS = { facil: 2000, medio: 1350, dificil: 850, impossivel: 130 };
 const parametros = new URLSearchParams(location.search);
 
 const fila = (semente, total = Infinity) => {
@@ -43,7 +45,12 @@ if (parametros.has("treino")) {
   });
   const maquina = new Balcao($("tela-robo"), { proxima: fr.chamar, aoMudar: placar });
   $("tela-robo").querySelectorAll("input,select,button").forEach((e) => { e.tabIndex = -1; });
-  const robo = new Robo($("tela-robo"), { passo: 130, mao: $("mao"), contar: (t) => { $("fala").textContent = t; } });
+  let robo;
+  const nivel = () => document.querySelector("[name=nivel]:checked").value;
+  try {
+    const guardado = localStorage.getItem("nivel");
+    if (Object.hasOwn(NIVEIS, guardado)) document.querySelector(`[value=${guardado}]`).checked = true;
+  } catch { /* sem armazenamento, começa no fácil */ }
 
   const travar = (sim) => {
     $("tela-pessoa").inert = sim;
@@ -70,6 +77,7 @@ if (parametros.has("treino")) {
   function explicar() {
     document.body.classList.add("explicando");
     $("resultado").hidden = true;
+    passos.at(-1).append($("niveis"));
     irPara(0);
   }
 
@@ -81,6 +89,8 @@ if (parametros.has("treino")) {
     semente = Math.floor(Math.random() * 1e9);
     fp.trocar(); fr.trocar();
     pessoa.zerar(); maquina.zerar();
+    robo = new Robo($("tela-robo"), { passo: NIVEIS[nivel()], mao: $("mao"), contar: (t) => { $("fala").textContent = t; } });
+    try { localStorage.setItem("nivel", nivel()); } catch { /* só não lembra o nível */ }
     placar(); mostrarTempo(DURACAO);
     $("fala").textContent = "Pronto quando você estiver.";
     $("tela-pessoa").scrollIntoView({ block: "center" });
@@ -91,7 +101,6 @@ if (parametros.has("treino")) {
   }
 
   function comecar() {
-    robo.contornos = 0; robo.conhecidos.clear();
     travar(false);
     jogando = true;
     fim = performance.now() + DURACAO * 1000;
@@ -104,8 +113,6 @@ if (parametros.has("treino")) {
     }, 200);
   }
 
-  const duracao = (s) => (s < 90 ? `${Math.round(s)} segundos` : s < 5400 ? `${Math.round(s / 60)} minutos`
-    : `${(s / 3600).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} horas`);
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
   function terminar() {
@@ -119,11 +126,12 @@ if (parametros.has("treino")) {
     $("total-pessoa").textContent = p;
     $("total-robo").textContent = r;
     $("conta").textContent = [
-      p ? `Nesse ritmo, 500 fichas levariam ${duracao((500 * DURACAO) / p)} com você e ${duracao((500 * DURACAO) / Math.max(r, 1))} com ele.` : "",
       `Você errou ${pessoa.erros} e o robô errou ${maquina.erros}.`,
       robo.contornos ? `Ele se virou com ${plural(robo.contornos, "surpresa", "surpresas")} na tela.` : "Dica: na próxima, tente atrapalhar o robô.",
-      maquina.separadas ? `E separou ${plural(maquina.separadas, "ficha incompleta", "fichas incompletas")} em vez de inventar.` : "",
+      maquina.separadas ? `Ele separou ${plural(maquina.separadas, "ficha incompleta", "fichas incompletas")} em vez de inventar.` : "",
+      nivel() === "impossivel" ? "" : "Ele jogou devagar de propósito. Quer ver a velocidade de verdade? Aperte \"Ver o robô sem freio\".",
     ].filter(Boolean).join(" ");
+    $("resultado").querySelector(".acoes").before($("niveis"));
     $("freio").disabled = false;
     $("sem-freio").textContent = "";
     $("resultado").hidden = false;
@@ -147,7 +155,7 @@ if (parametros.has("treino")) {
   document.querySelectorAll("#truques button").forEach((b) => b.addEventListener("click", () => {
     maquina[b.dataset.truque]();
     b.disabled = true;
-    setTimeout(() => { b.disabled = !jogando; }, 3000);
+    setTimeout(() => { b.disabled = !jogando; }, 5000);
   }));
   $("avancar").addEventListener("click", () => (passo < passos.length - 1 ? irPara(passo + 1) : preparar()));
   $("voltar").addEventListener("click", () => irPara(passo - 1));
