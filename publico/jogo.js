@@ -5,7 +5,7 @@ import { Robo } from "./robo.js";
 const $ = (id) => document.getElementById(id);
 const DURACAO = 45;
 // Pausa do robô em cada ação, em milissegundos. Uma ficha completa leva seis ações.
-const NIVEIS = { facil: 2000, medio: 1350, dificil: 850, impossivel: 130 };
+const NIVEIS = { facil: 2400, medio: 1650, dificil: 1050, impossivel: 130 };
 const parametros = new URLSearchParams(location.search);
 
 const fila = (semente, total = Infinity) => {

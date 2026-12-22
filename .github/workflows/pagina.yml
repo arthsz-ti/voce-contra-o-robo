@@ -1,0 +1,27 @@
+name: Página
+on:
+  push:
+    branches: [main]
+    paths: ["publico/**", ".github/workflows/pagina.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pagina
+jobs:
+  publicar:
+    # O GitHub Pages gratuito só funciona em repositório público.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: publico
+      - id: pagina
+        uses: actions/deploy-pages@v4
