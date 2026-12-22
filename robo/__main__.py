@@ -109,6 +109,11 @@ def main() -> int:
     args = parser.parse_args()
     if args.fichas < 1 or args.bagunca < 0:
         parser.error("use pelo menos 1 ficha e uma bagunça de 0 para cima")
+    try:  # confere antes de trabalhar, para não perder o serviço no fim
+        args.saida.parent.mkdir(parents=True, exist_ok=True)
+        args.saida.open("a").close()
+    except OSError as erro:
+        parser.error(f"não consigo gravar em {args.saida}: {erro.strerror}")
 
     inicio = time.perf_counter()
     linhas, placar = trabalhar(args.fichas, args.semente, args.bagunca, args.ver)

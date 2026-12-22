@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from robo.__main__ import trabalhar
+from robo.__main__ import main, trabalhar
 from robo.leitor import ler_ficha, reconhecer_campo
 
 CASOS = json.loads((Path(__file__).parent / "casos.json").read_text(encoding="utf-8"))
@@ -37,3 +37,17 @@ def test_termina_o_servico_com_a_tela_mudando():
     assert placar == {"certas": 40, "erros": 0, "separadas": len(separadas)}
     assert separadas
     assert any(linha["aviso_fechado"] for linha in linhas)
+
+
+def test_cria_a_pasta_do_relatorio(tmp_path, monkeypatch):
+    saida = tmp_path / "nova" / "relatorio.csv"
+    monkeypatch.setattr("sys.argv", ["robo", "--fichas", "2", "--saida", str(saida)])
+    assert main() == 0
+    assert len(saida.read_text(encoding="utf-8-sig").splitlines()) == 3
+
+
+def test_avisa_antes_de_comecar_se_nao_der_para_gravar(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["robo", "--saida", str(tmp_path)])
+    with pytest.raises(SystemExit):
+        main()
+    assert "não consigo gravar" in capsys.readouterr().err
