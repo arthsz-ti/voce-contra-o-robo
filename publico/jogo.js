@@ -14,7 +14,7 @@ const fila = (semente, total = Infinity) => {
 
 // ?treino=50&semente=7&bagunca=10 abre só o balcão, para o robô em Python.
 if (parametros.has("treino")) {
-  document.body.classList.add("treino");
+  document.body.className = "treino";
   const cada = +parametros.get("bagunca") || 0;
   const truques = ["trocarLugares", "mudarNomes", "abrirAviso"];
   let feitas = 0;
@@ -52,17 +52,49 @@ if (parametros.has("treino")) {
 
   const mostrarTempo = (s) => { $("tempo").textContent = `0:${String(s).padStart(2, "0")}`; };
 
-  function comecar() {
+  // A explicação vem antes da primeira partida, um passo por vez.
+  const passos = [...document.querySelectorAll(".passo")];
+  let passo = 0;
+  function mostrarPasso(n) {
+    passo = n;
+    passos.forEach((p, i) => { p.hidden = i !== n; });
+    $("onde").textContent = `Passo ${n + 1} de ${passos.length}`;
+    $("voltar").hidden = n === 0;
+    $("avancar").textContent = n === passos.length - 1 ? "Entendi, começar" : "Próximo";
+  }
+  function irPara(n) {
+    mostrarPasso(n);
+    scrollTo(0, 0);
+    passos[n].querySelector("h2").focus({ preventScroll: true });
+  }
+  function explicar() {
+    document.body.classList.add("explicando");
+    $("resultado").hidden = true;
+    irPara(0);
+  }
+
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+  async function preparar() {
+    document.body.classList.remove("explicando");
+    $("resultado").hidden = true;
     semente = Math.floor(Math.random() * 1e9);
     fp.trocar(); fr.trocar();
     pessoa.zerar(); maquina.zerar();
+    placar(); mostrarTempo(DURACAO);
+    $("fala").textContent = "Pronto quando você estiver.";
+    $("tela-pessoa").scrollIntoView({ block: "center" });
+    $("contagem").hidden = false;
+    for (const n of [3, 2, 1]) { $("contagem").textContent = n; await esperar(800); }
+    $("contagem").hidden = true;
+    comecar();
+  }
+
+  function comecar() {
     robo.contornos = 0; robo.conhecidos.clear();
-    $("resultado").hidden = true; $("abertura").hidden = true;
-    placar(); travar(false);
+    travar(false);
     jogando = true;
     fim = performance.now() + DURACAO * 1000;
-    mostrarTempo(DURACAO);
-    $("tela-pessoa").scrollIntoView({ block: "center" });
     pessoa.$(".campos input").focus({ preventScroll: true });
     robo.trabalhar();
     relogio = setInterval(() => {
@@ -101,14 +133,15 @@ if (parametros.has("treino")) {
 
   // Mesma tela e mesmo robô, sem a pausa que existe só para dar para ver.
   async function semFreio() {
-    $("freio").disabled = true; $("de-novo").disabled = true;
+    const botoes = [$("freio"), $("de-novo"), $("rever")];
+    botoes.forEach((b) => { b.disabled = true; });
     maquina.zerar(); placar();
     const veloz = new Robo($("tela-robo"), { passo: 0 });
     const t = performance.now();
     await veloz.trabalhar(500);
     const s = (performance.now() - t) / 1000;
     $("sem-freio").textContent = `500 fichas em ${s.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} s neste aparelho, com ${plural(maquina.erros, "erro", "erros")}.`;
-    $("de-novo").disabled = false;
+    botoes.slice(1).forEach((b) => { b.disabled = false; });
   }
 
   document.querySelectorAll("#truques button").forEach((b) => b.addEventListener("click", () => {
@@ -116,8 +149,10 @@ if (parametros.has("treino")) {
     b.disabled = true;
     setTimeout(() => { b.disabled = !jogando; }, 3000);
   }));
-  $("comecar").addEventListener("click", comecar);
-  $("de-novo").addEventListener("click", comecar);
+  $("avancar").addEventListener("click", () => (passo < passos.length - 1 ? irPara(passo + 1) : preparar()));
+  $("voltar").addEventListener("click", () => irPara(passo - 1));
+  $("rever").addEventListener("click", explicar);
+  $("de-novo").addEventListener("click", preparar);
   $("freio").addEventListener("click", semFreio);
   mostrarTempo(DURACAO);
   travar(true);

@@ -3,32 +3,51 @@
 <head>
 <meta charset="utf-8">
 <title>Você contra o robô</title>
-<meta name="claude:search" content="Jogo de 45 segundos em português: a pessoa e um robô registram fichas de achados e perdidos na mesma tela, lado a lado, e dá para atrapalhar o robô mudando os campos. Visual amarelo com objetos desenhados. Demonstração de automação de tarefas, RPA.">
+<meta name="claude:search" content="Jogo de 45 segundos em português, com explicação em três passos antes de começar: a pessoa e um robô registram fichas de achados e perdidos na mesma tela, lado a lado, e dá para atrapalhar o robô mudando os campos. Visual amarelo com objetos desenhados. Demonstração de automação de tarefas, RPA.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Uma corrida de 45 segundos entre você e um robô, na mesma tela. E você pode atrapalhar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Rubik:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
+<body class="explicando">
 <header>
   <div><h1>Você contra o robô</h1>
-  <p>Os dois trabalham nos achados e perdidos do metrô. Mesma tela, mesmas fichas, 45 segundos.</p></div>
+  <p>Quem registra mais objetos perdidos em 45 segundos?</p></div>
   <div class="placar" aria-label="Placar"><span>Você <b id="pontos-pessoa">0</b></span><time id="tempo">0:45</time><span>Robô <b id="pontos-robo">0</b></span></div>
 </header>
 <main>
-  <section id="abertura" class="painel">
-    <p>Leia a ficha, preencha os quatro campos e guarde. Se faltar informação na ficha, não invente: use o outro botão.</p>
-    <button id="comecar" class="grande">Começar</button>
+  <section id="explicacao" class="painel" aria-label="Como jogar">
+    <p id="onde" aria-live="polite">Passo 1 de 3</p>
+    <div class="passo">
+      <h2 tabindex="-1">Copie a ficha para os campos</h2>
+      <p>Cada ficha conta o que alguém achou no metrô. Você lê, preenche os quatro campos e aperta <strong>Guardar</strong>. Veja um exemplo:</p>
+      <p class="ficha">Achei um <mark class="m1">boné</mark> <mark class="m2">azul</mark> na <mark class="m3">catraca</mark>, às <mark class="m4">14h20</mark>.</p>
+      <dl><div class="m1"><dt>Objeto</dt><dd>Boné</dd></div><div class="m2"><dt>Cor</dt><dd>Azul</dd></div><div class="m3"><dt>Local</dt><dd>Catraca</dd></div><div class="m4"><dt>Hora</dt><dd>14:20</dd></div></dl>
+    </div>
+    <div class="passo" hidden>
+      <h2 tabindex="-1">Faltou alguma coisa? Não invente</h2>
+      <p>Algumas fichas vêm incompletas. Nesta, ninguém anotou a cor:</p>
+      <p class="ficha">Achei uma <mark class="m1">mochila</mark> na <mark class="m3">bilheteria</mark>, lá pelas <mark class="m4">10h</mark>. Esqueci de anotar a cor.</p>
+      <p>Nesse caso, não preencha nada. Aperte <strong>Falta informação</strong>. Também vale ponto.</p>
+    </div>
+    <div class="passo" hidden>
+      <h2 tabindex="-1">Faça mais pontos que o robô</h2>
+      <p>O robô recebe as mesmas fichas e trabalha ao mesmo tempo, na tela dele. Cada ficha certa vale 1 ponto. A partida dura 45 segundos.</p>
+      <p>Ele é rápido, então você pode atrapalhar. Os botões ficam embaixo da sua tela:</p>
+      <ul><li><strong>Trocar os campos de lugar</strong> embaralha a tela dele.</li><li><strong>Mudar os nomes</strong> faz "Cor" virar "Pintura", por exemplo.</li><li><strong>Abrir um aviso na frente</strong> cobre a tela dele até ele fechar.</li></ul>
+    </div>
+    <div class="acoes"><button id="voltar" hidden>Voltar</button><button id="avancar" class="grande">Próximo</button></div>
   </section>
   <section id="resultado" class="painel" hidden aria-live="polite">
     <h2 id="manchete"></h2>
     <div class="linha"><span>Você</span><i><b id="barra-pessoa"></b></i><strong id="total-pessoa"></strong></div>
     <div class="linha robo"><span>Robô</span><i><b id="barra-robo"></b></i><strong id="total-robo"></strong></div>
     <p id="conta"></p>
-    <div class="acoes"><button id="de-novo" class="grande">Jogar de novo</button><button id="freio">Ver o robô sem freio</button></div>
+    <div class="acoes"><button id="de-novo" class="grande">Jogar de novo</button><button id="freio">Ver o robô sem freio</button><button id="rever">Ver a explicação</button></div>
     <p id="sem-freio"></p>
   </section>
   <div class="mesa">
+    <p id="contagem" role="status" hidden></p>
     <section class="janela pessoa"><h2>Você</h2><div id="tela-pessoa" class="tela"></div>
       <div id="truques"><p>Atrapalhe o robô</p>
         <button data-truque="trocarLugares">Trocar os campos de lugar</button>

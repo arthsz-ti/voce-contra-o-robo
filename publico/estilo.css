@@ -18,8 +18,20 @@ button:disabled{opacity:.5;cursor:default}
 .grande{font-size:19px;padding:14px 28px}
 .grande:hover:not(:disabled),.guardar:hover:not(:disabled){background:#38195f}
 .painel{background:var(--papel);border-radius:16px;padding:20px 24px;margin-bottom:18px}
-#abertura{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
-#abertura p{flex:1 1 280px;max-width:62ch}
+#explicacao{max-width:760px;margin-inline:auto;padding:26px 30px 30px;font-size:18px}
+.explicando .mesa,.explicando .placar,.explicando .como{display:none}
+.passo{display:grid;gap:16px;margin:4px 0 24px}
+.passo h2{font-size:32px;line-height:1.1;font-weight:800;outline:none}
+#onde{font-weight:500;color:#5d5570}
+.passo .ficha{min-height:0;font-size:23px;padding-block:18px}
+.passo ul{margin:0;padding-left:22px;display:grid;gap:8px}
+mark{color:inherit;border-radius:4px;padding:0 5px}
+.m1{--m:#ffd0e3}.m2{--m:#cfe0ff}.m3{--m:#c9efd6}.m4{--m:#e2d1fb}
+mark,.passo dd{background:var(--m)}
+.passo dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.passo dt{font-weight:500;font-size:15px;margin-bottom:4px}
+.passo dd{margin:0;padding:11px 12px;border:2px solid #8b8399;border-radius:8px}
+#contagem{position:absolute;inset:0;z-index:4;display:grid;place-content:center;font-size:160px;line-height:1;font-weight:800;color:#fff;background:#1d1a2bd9;border-radius:16px}
 #resultado{display:grid;gap:12px}
 #resultado h2{font-size:34px;line-height:1.1;font-weight:800}
 .linha{display:grid;grid-template-columns:50px 1fr 48px;gap:12px;align-items:center;font-weight:500}
@@ -29,7 +41,7 @@ button:disabled{opacity:.5;cursor:default}
 .linha strong{font-size:26px;font-weight:800}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #sem-freio:not(:empty){font-size:20px;font-weight:700}
-.mesa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.mesa{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .janela{position:relative;background:var(--papel);border-radius:16px;overflow:hidden}
 .janela>h2{display:flex;align-items:center;gap:10px;height:52px;padding:0 20px;font-size:20px;background:var(--uva);color:#fff}
 .janela.robo>h2{background:var(--brasa)}
@@ -59,7 +71,7 @@ input::placeholder{color:#756d84}
 .como h2{font-size:32px;line-height:1.1;font-weight:800}
 footer{background:var(--tinta);color:#fff;padding-block:22px}
 footer a{color:var(--sol)}
-.treino header,.treino .como,.treino footer,.treino #abertura,.treino .janela.robo,.treino #truques{display:none}
+.treino header,.treino .como,.treino footer,.treino #explicacao,.treino .janela.robo,.treino #truques{display:none}
 .treino .mesa{grid-template-columns:minmax(0,640px);justify-content:center;padding-top:24px}
 @media(max-width:760px){
   .mesa,.como{grid-template-columns:minmax(0,1fr)}
@@ -68,5 +80,7 @@ footer a{color:var(--sol)}
   .placar{position:sticky;top:0;z-index:5;border-radius:0;justify-content:space-between;margin-bottom:14px}
   .tela{padding-inline:16px}.prateleira{margin-inline:-16px;padding-inline:16px;height:64px}
   .ficha{font-size:18px}
+  #explicacao{padding:20px}.passo h2{font-size:28px}.passo dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #contagem{place-content:start center;padding-top:150px}
 }
 @media(prefers-reduced-motion:reduce){#mao,.linha i b{transition:none}}

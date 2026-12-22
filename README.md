@@ -1,6 +1,6 @@
 # Você contra o robô
 
-Você e um robô trabalham nos achados e perdidos de um metrô inventado. Mesma tela, mesmas fichas, 45 segundos. E você pode atrapalhar: trocar os campos de lugar, mudar os nomes deles ou abrir um aviso na frente.
+Você e um robô trabalham nos achados e perdidos de um metrô inventado. Mesma tela, mesmas fichas, 45 segundos. Uma explicação em três passos aparece antes da primeira partida. E você pode atrapalhar: trocar os campos de lugar, mudar os nomes deles ou abrir um aviso na frente.
 
 ![O jogo no meio de uma partida](docs/jogo.png)
 
