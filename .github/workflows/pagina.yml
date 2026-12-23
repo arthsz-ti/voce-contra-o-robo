@@ -5,23 +5,26 @@ on:
     paths: ["publico/**", ".github/workflows/pagina.yml"]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pagina
 jobs:
   publicar:
-    # O GitHub Pages gratuito só funciona em repositório público.
-    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pagina.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/upload-pages-artifact@v3
         with:
-          path: publico
-      - id: pagina
-        uses: actions/deploy-pages@v4
+          fetch-depth: 0
+      # O GitHub Pages serve o branch gh-pages, que recebe só a pasta publico.
+      - run: |
+          touch publico/.nojekyll
+          cp -r publico "$RUNNER_TEMP/pagina"
+          git switch gh-pages
+          git rm -rqf .
+          cp -r "$RUNNER_TEMP/pagina/." .
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Página do jogo"
+          git push origin gh-pages
