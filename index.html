@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Você contra o robô</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Uma corrida de 45 segundos entre você e um robô, na mesma tela. E você pode atrapalhar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="explicando">
+<header>
+  <div><h1>Você contra o robô</h1>
+  <p>Quem registra mais objetos perdidos em 45 segundos?</p></div>
+  <div class="placar" aria-label="Placar"><span>Você <b id="pontos-pessoa">0</b></span><time id="tempo">0:45</time><span>Robô <b id="pontos-robo">0</b></span></div>
+</header>
+<main>
+  <section id="explicacao" class="painel" aria-label="Como jogar">
+    <p id="onde" aria-live="polite">Passo 1 de 3</p>
+    <div class="passo">
+      <h2 tabindex="-1">Copie a ficha para os campos</h2>
+      <p>Cada ficha conta o que alguém achou no metrô. Você lê, preenche os quatro campos e aperta <strong>Guardar</strong>. Veja um exemplo:</p>
+      <p class="ficha">Achei um <mark class="m1">boné</mark> <mark class="m2">azul</mark> na <mark class="m3">catraca</mark>, às <mark class="m4">14h20</mark>.</p>
+      <dl><div class="m1"><dt>Objeto</dt><dd>Boné</dd></div><div class="m2"><dt>Cor</dt><dd>Azul</dd></div><div class="m3"><dt>Local</dt><dd>Catraca</dd></div><div class="m4"><dt>Hora</dt><dd>14:20</dd></div></dl>
+    </div>
+    <div class="passo" hidden>
+      <h2 tabindex="-1">Faltou alguma coisa? Não invente</h2>
+      <p>Algumas fichas vêm incompletas. Nesta, ninguém anotou a cor:</p>
+      <p class="ficha">Achei uma <mark class="m1">mochila</mark> na <mark class="m3">bilheteria</mark>, lá pelas <mark class="m4">10h</mark>. Esqueci de anotar a cor.</p>
+      <p>Nesse caso, não preencha nada. Aperte <strong>Falta informação</strong>. Também vale ponto.</p>
+    </div>
+    <div class="passo" hidden>
+      <h2 tabindex="-1">Faça mais pontos que o robô</h2>
+      <p>O robô recebe as mesmas fichas e trabalha ao mesmo tempo, na tela dele. Cada ficha certa vale 1 ponto. A partida dura 45 segundos.</p>
+      <p>Você também pode atrapalhar o robô, e ele perde tempo. Os botões ficam embaixo da sua tela:</p>
+      <ul><li><strong>Trocar os campos de lugar</strong> embaralha a tela dele.</li><li><strong>Mudar os nomes</strong> faz "Cor" virar "Pintura", por exemplo.</li><li><strong>Abrir um aviso na frente</strong> cobre a tela dele até ele fechar.</li></ul>
+      <fieldset id="niveis"><legend>Velocidade do robô</legend>
+        <label><input type="radio" name="nivel" value="facil" checked><span>Fácil</span></label>
+        <label><input type="radio" name="nivel" value="medio"><span>Médio</span></label>
+        <label><input type="radio" name="nivel" value="dificil"><span>Difícil</span></label>
+        <label><input type="radio" name="nivel" value="impossivel"><span>Impossível</span></label>
+      </fieldset>
+    </div>
+    <div class="acoes"><button id="voltar" hidden>Voltar</button><button id="avancar" class="grande">Próximo</button></div>
+  </section>
+  <section id="resultado" class="painel" hidden aria-live="polite">
+    <h2 id="manchete"></h2>
+    <div class="linha"><span>Você</span><i><b id="barra-pessoa"></b></i><strong id="total-pessoa"></strong></div>
+    <div class="linha robo"><span>Robô</span><i><b id="barra-robo"></b></i><strong id="total-robo"></strong></div>
+    <p id="conta"></p>
+    <div class="acoes"><button id="de-novo" class="grande">Jogar de novo</button><button id="freio">Ver o robô sem freio</button><button id="rever">Ver a explicação</button></div>
+    <p id="sem-freio"></p>
+  </section>
+  <div class="mesa">
+    <p id="contagem" role="status" hidden></p>
+    <section class="janela pessoa"><h2>Você</h2><div id="tela-pessoa" class="tela"></div>
+      <div id="truques"><p>Atrapalhe o robô</p>
+        <button data-truque="trocarLugares">Trocar os campos de lugar</button>
+        <button data-truque="mudarNomes">Mudar os nomes</button>
+        <button data-truque="abrirAviso">Abrir um aviso na frente</button></div>
+    </section>
+    <section class="janela robo"><h2>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v10" stroke="#fff" stroke-width="4"/><circle cx="32" cy="5" r="5" fill="#ffc21f"/><rect x="8" y="14" width="48" height="40" rx="10" fill="#fff"/><path d="M8 42h48v2a10 10 0 0 1-10 10H18A10 10 0 0 1 8 44Z" fill="#cfc8dc"/><rect x="15" y="22" width="34" height="17" rx="8" fill="#141a3d"/><circle cx="25" cy="30" r="4" fill="#ffc21f"/><circle cx="39" cy="30" r="4" fill="#ffc21f"/><path d="M25 47h14" stroke="#141a3d" stroke-width="3"/></svg>
+      Robô</h2>
+      <p id="fala">Pronto quando você estiver.</p>
+      <div id="tela-robo" class="tela"></div>
+      <svg id="mao" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v22l6-5 4 9 5-2-4-9h8Z" fill="#e2352b" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></svg>
+    </section>
+  </div>
+</main>
+<section class="como">
+  <h2>O robô não sabe a resposta</h2>
+  <p>Ele só vê o que está na tela, como você. Lê a ficha, procura cada campo pelo nome e, se o nome mudou, olha o que o campo aceita para descobrir qual é. Quando a ficha está incompleta, separa para uma pessoa decidir.</p>
+  <p>O projeto também tem um robô em Python, que abre o navegador e faz esse mesmo trabalho sozinho, com relatório no final.</p>
+</section>
+<footer><a href="https://github.com/arthsz-ti"><img src="assinatura-clara.svg" alt="" width="108" height="22">Feito por Arthur Saraiva</a><span>A estação e as fichas são inventadas.</span></footer>
+<script type="module" src="jogo.js"></script>
+</body>
+</html>
