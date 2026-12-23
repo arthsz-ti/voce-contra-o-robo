@@ -21,6 +21,7 @@ jobs:
           cp -r publico "$RUNNER_TEMP/pagina"
           git switch gh-pages
           git rm -rqf .
+          git clean -fdxq
           cp -r "$RUNNER_TEMP/pagina/." .
           git add -A
           if git diff --cached --quiet; then exit 0; fi
