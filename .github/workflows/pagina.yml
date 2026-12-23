@@ -17,11 +17,10 @@ jobs:
           fetch-depth: 0
       # O GitHub Pages serve o branch gh-pages, que recebe só a pasta publico.
       - run: |
-          touch publico/.nojekyll
           cp -r publico "$RUNNER_TEMP/pagina"
+          touch "$RUNNER_TEMP/pagina/.nojekyll"
           git switch gh-pages
           git rm -rqf .
-          git clean -fdxq
           cp -r "$RUNNER_TEMP/pagina/." .
           git add -A
           if git diff --cached --quiet; then exit 0; fi
