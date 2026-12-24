@@ -76,9 +76,7 @@ input::placeholder{color:#626b8c}
 #truques button{flex:1 1 auto;font-size:15px;padding-inline:12px}
 .como{background:var(--tinta);color:#fff;margin-top:36px;padding-block:40px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:16px 40px}
 .como h2{font-size:32px;line-height:1.1;font-weight:800}
-footer{background:var(--tinta);color:#fff;padding-block:22px;border-top:1px solid #3a4377;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
-footer a{display:flex;align-items:center;gap:14px;color:#fff}
-footer a:focus-visible{outline-color:var(--sol)}
+footer{background:var(--tinta);color:#fff;padding-block:22px;border-top:1px solid #3a4377}
 .treino header,.treino .como,.treino footer,.treino #explicacao,.treino .janela.robo,.treino #truques{display:none}
 .treino .mesa{grid-template-columns:minmax(0,640px);justify-content:center;padding-top:24px}
 @media(max-width:760px){
